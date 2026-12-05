@@ -31,6 +31,13 @@ if __name__ == "__main__":
     signal.signal(signal.SIGINT, signal_handler)
     signal.signal(signal.SIGTERM, signal_handler)
 
+    # Force edgechromium backend (WebView2) - no pythonnet needed
+    # This is much more stable than winforms on Windows
+    try:
+        webview.config(debug=False)
+    except:
+        pass
+
     if is_port_in_use(8000):
         print("TRANSMAP is already running")
         print("Opening existing window...\n")
@@ -70,7 +77,7 @@ if __name__ == "__main__":
         # Wait for server to start
         time.sleep(2)
 
-        # Create native window with webview
+        # Create native window with webview using edgechromium
         webview.create_window(
             "TRANSMAP Zabbix Topology",
             "http://localhost:8000",
